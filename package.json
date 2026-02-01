@@ -1,0 +1,24 @@
+{
+  "name": "@groupxs/company-ai-rules",
+  "version": "1.0.0",
+  "description": "Company AI rules with Cursor automatic rules and agile workflow",
+  "main": "index.js",
+  "bin": {
+    "company-rules-init": "./bin/init.js"
+  },
+  "scripts": {
+    "postinstall": "node ./bin/postinstall.js"
+  },
+  "files": [
+    "bin/",
+    ".cursor/",
+    "docs/",
+    "apply-rules.sh"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jikyu/cursor-auto-rules-agile-workflow.git"
+  },
+  "private": true,
+  "license": "MIT"
+}

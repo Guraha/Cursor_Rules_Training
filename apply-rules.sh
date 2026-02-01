@@ -38,7 +38,7 @@ mkdir -p "$TARGET_DIR/docs"
 cat > "$TARGET_DIR/docs/workflow-rules.md" << 'EOL'
 # Cursor Workflow Rules
 
-This project has been updated to use the auto rule generator from [cursor-auto-rules-agile-workflow](https://github.com/bmadcode/cursor-auto-rules-agile-workflow).
+This project has been updated to use company AI rules.
 
 > **Note**: This script can be safely re-run at any time to update the template rules to their latest versions. It will not impact or overwrite any custom rules you've created.
 
@@ -51,7 +51,7 @@ This project has been updated to use the auto rule generator from [cursor-auto-r
 
 ## Workflow Integration Options
 
-### 1. Automatic Rule Application (Recommended)
+### Automatic Rule Application (Recommended)
 The core workflow rules are automatically installed in `.cursor/rules/`:
 - `901-prd.mdc` - Product Requirements Document standards
 - `902-arch.mdc` - Architecture documentation standards
@@ -60,26 +60,10 @@ The core workflow rules are automatically installed in `.cursor/rules/`:
 
 These rules are automatically applied when working with corresponding file types.
 
-### 2. Notepad-Based Workflow
-For a more flexible approach, use the templates in `xnotes/`:
-1. Enable Notepads in Cursor options
-2. Create a new notepad (e.g., "agile")
-3. Copy contents from `xnotes/workflow-agile.md`
-4. Use \`@notepad-name\` in conversations
-
-> 💡 **Tip:** The Notepad approach is ideal for:
-> - Initial project setup
-> - Story implementation
-> - Focused development sessions
-> - Reducing context overhead
-
 ## Getting Started
 
-1. Review the templates in \`xnotes/\`
-2. Choose your preferred workflow approach
-3. Start using the AI with confidence!
-
-For demos and tutorials, visit: [BMad Code Videos](https://youtube.com/bmadcode)
+1. Review the installed rules in `.cursor/rules/`
+2. Start using the AI with confidence!
 EOL
 
 # Update .gitignore if needed
@@ -91,29 +75,11 @@ else
     echo -e "# Private individual user cursor rules\n.cursor/rules/_*.mdc" > "$TARGET_DIR/.gitignore"
 fi
 
-# Create xnotes directory and copy templates
-echo "📝 Setting up Notepad templates..."
-mkdir -p "$TARGET_DIR/xnotes"
-cp -r xnotes/* "$TARGET_DIR/xnotes/"
-
-# Update .cursorignore if needed
-if [ -f "$TARGET_DIR/.cursorignore" ]; then
-    if ! grep -q "^xnotes/" "$TARGET_DIR/.cursorignore"; then
-        echo -e "\n# Project notes and templates\nxnotes/" >> "$TARGET_DIR/.cursorignore"
-    fi
-else
-    echo -e "# Project notes and templates\nxnotes/" > "$TARGET_DIR/.cursorignore"
-fi
-
 echo "✨ Deployment Complete!"
 echo "📁 Core rules: $TARGET_DIR/.cursor/rules/"
-echo "📝 Notepad templates: $TARGET_DIR/xnotes/"
 echo "📄 Documentation: $TARGET_DIR/docs/workflow-rules.md"
-echo "🔒 Updated .gitignore and .cursorignore"
+echo "🔒 Updated .gitignore"
 echo ""
 echo "Next steps:"
 echo "1. Review the documentation in docs/workflow-rules.md"
-echo "2. Choose your preferred workflow approach"
-echo "3. Enable Cursor Notepads if using the flexible workflow option"
-echo "4. To start a new project, use xnotes/project-idea-prompt.md as a template"
-echo "   to craft your initial message to the AI agent" 
+echo "2. Start using the AI with the configured rules!" 
