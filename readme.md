@@ -1,6 +1,27 @@
-# Cursor Automatic Rules Generation with Agile Cursor Workflow Template
+# Cursor Rules Training
 
-[Video Demo and Walkthrough](https://youtu.be/jEhvwYkI-og) - More cursor videos coming so please subscribe if you like the video!
+Company AI rules with automatic rule generation for Cursor.
+
+## Installation
+
+```bash
+npm install github:Guraha/Cursor_Rules_Training --save-dev
+```
+
+This will automatically:
+- Copy `.cursor/rules/` to your project
+- Create `docs/workflow-rules.md`
+- Update `.gitignore` to exclude `.cursor/`
+- Update `.cursorignore` to exclude `node_modules/`
+
+To manually re-run the setup:
+```bash
+npx company-rules-init
+```
+
+---
+
+## About
 
 This is a template for establishing automatic generation of self improving granular rules for AI agents using Cursor's rule system. The core philosophy is that users should never need to manually create or update rules - instead, the AI agent handles rule creation and maintenance through natural language requests in a consistent format and style that:
 
